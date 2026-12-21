@@ -1,0 +1,83 @@
+DROP DATABASE IF EXISTS prajishna_online_shopping_db;
+CREATE DATABASE prajishna_online_shopping_db;
+USE prajishna_online_shopping_db;
+
+CREATE TABLE prajishna_address (
+    AddressID INT NOT NULL,
+    Street VARCHAR(100),
+    City VARCHAR(50),
+    Country VARCHAR(50),
+    CustomerID INT,
+    PRIMARY KEY (AddressID)
+);
+
+CREATE TABLE prajishna_customer (
+    CustomerID INT NOT NULL,
+    Name VARCHAR(100),
+    Email VARCHAR(100),
+    Phone VARCHAR(20),
+    PRIMARY KEY (CustomerID)
+);
+
+CREATE TABLE prajishna_review (
+    ReviewID INT NOT NULL,
+    Rating INT,
+    Comment VARCHAR(200),
+    ReviewDate DATE,
+    CustomerID INT,
+    ProductID INT,
+    PRIMARY KEY (ReviewID)
+);
+
+CREATE TABLE prajishna_product (
+    ProductID INT NOT NULL,
+    Name VARCHAR(100),
+    Price DECIMAL(10,2),
+    Stock INT,
+    CategoryID INT,
+    SellerID INT,
+    PRIMARY KEY (ProductID)
+);
+
+CREATE TABLE prajishna_category (
+    CategoryID INT NOT NULL,
+    CategoryName VARCHAR(100),
+    PRIMARY KEY (CategoryID)
+);
+
+CREATE TABLE prajishna_payment (
+    PaymentID INT NOT NULL,
+    Amount DECIMAL(10,2),
+    Method VARCHAR(30),
+    PaymentDate DATE,
+    OrderID INT,
+    PRIMARY KEY (PaymentID),
+    UNIQUE (OrderID)
+);
+
+CREATE TABLE prajishna_order (
+    OrderID INT NOT NULL,
+    OrderDate DATE,
+    TotalAmount DECIMAL(10,2),
+    Status VARCHAR(20),
+    CustomerID INT,
+    AddressID INT,
+    PRIMARY KEY (OrderID)
+);
+
+CREATE TABLE prajishna_orderitem (
+    OrderItemID INT NOT NULL,
+    Quantity INT,
+    OrderID INT,
+    ProductID INT,
+    PRIMARY KEY (OrderItemID)
+);
+
+CREATE TABLE prajishna_seller (
+    SellerID INT NOT NULL,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    Email VARCHAR(100),
+    PRIMARY KEY (SellerID)
+);
+
