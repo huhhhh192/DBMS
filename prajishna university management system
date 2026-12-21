@@ -1,0 +1,96 @@
+DROP DATABASE IF EXISTS prajishna_university_management_db;
+CREATE DATABASE prajishna_university_management_db;
+USE prajishna_university_management_db;
+
+CREATE TABLE prajishna_faculty (
+    FacultyID INT NOT NULL,
+    FacultyName VARCHAR(100),
+    PRIMARY KEY (FacultyID)
+);
+
+CREATE TABLE prajishna_department (
+    DepartmentID INT NOT NULL,
+    DepartmentName VARCHAR(100),
+    FacultyID INT,
+    HeadTeacherID INT,
+    PRIMARY KEY (DepartmentID),
+    UNIQUE (HeadTeacherID)
+);
+
+CREATE TABLE prajishna_program (
+    ProgramID INT NOT NULL,
+    ProgramName VARCHAR(100),
+    Duration INT,
+    DepartmentID INT,
+    PRIMARY KEY (ProgramID)
+);
+
+CREATE TABLE prajishna_student (
+    StudentID INT NOT NULL,
+    Name VARCHAR(100),
+    Email VARCHAR(100),
+    Phone VARCHAR(20),
+    ProgramID INT,
+    PRIMARY KEY (StudentID)
+);
+
+CREATE TABLE prajishna_teacher (
+    TeacherID INT NOT NULL,
+    Name VARCHAR(100),
+    Email VARCHAR(100),
+    Phone VARCHAR(20),
+    DepartmentID INT,
+    PRIMARY KEY (TeacherID)
+);
+
+CREATE TABLE prajishna_course (
+    CourseID INT NOT NULL,
+    Title VARCHAR(100),
+    Credits INT,
+    DepartmentID INT,
+    TeacherID INT,
+    PRIMARY KEY (CourseID)
+);
+
+CREATE TABLE prajishna_enrollment (
+    EnrollmentID INT NOT NULL,
+    Semester VARCHAR(20),
+    Grade VARCHAR(5),
+    StudentID INT,
+    CourseID INT,
+    PRIMARY KEY (EnrollmentID)
+);
+
+CREATE TABLE prajishna_classroom (
+    RoomID INT NOT NULL,
+    RoomNo VARCHAR(10),
+    Capacity INT,
+    PRIMARY KEY (RoomID)
+);
+
+CREATE TABLE prajishna_timetable (
+    TimetableID INT NOT NULL,
+    DayName VARCHAR(15),
+    StartTime TIME,
+    EndTime TIME,
+    RoomID INT,
+    CourseID INT,
+    PRIMARY KEY (TimetableID)
+);
+
+CREATE TABLE prajishna_exam (
+    ExamID INT NOT NULL,
+    ExamDate DATE,
+    TotalMarks INT,
+    CourseID INT,
+    PRIMARY KEY (ExamID)
+);
+
+CREATE TABLE prajishna_course_prerequisite (
+    CourseID INT NOT NULL,
+    PrerequisiteCourseID INT NOT NULL,
+    PRIMARY KEY (CourseID, PrerequisiteCourseID)
+);
+
+    ADD CONSTRAINT fk_course_prerequisite_1 FOREIGN KEY (CourseID) REFERENCES prajishna_course(CourseID),
+    ADD CONSTRAINT fk_course_prerequisite_2 FOREIGN KEY (PrerequisiteCourseID) REFERENCES prajishna_course(CourseID);
