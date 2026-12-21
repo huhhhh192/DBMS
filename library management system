@@ -1,0 +1,99 @@
+CREATE DATABASE Library;
+USE Library;
+
+-- Book Table
+CREATE TABLE Book (
+    ISBN INT PRIMARY KEY,
+    Title VARCHAR(50),
+    Publisher VARCHAR(50),
+    Edition INT,
+    Price DECIMAL(10,2)
+);
+
+-- Author Table
+CREATE TABLE Author (
+    AuthorID INT PRIMARY KEY,
+    AuthorName VARCHAR(50),
+    ISBN INT,
+    FOREIGN KEY (ISBN) REFERENCES Book(ISBN)
+);
+
+-- Member Table
+CREATE TABLE Member (
+    MemberID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Address VARCHAR(100),
+    Phone VARCHAR(15)
+);
+
+-- Staff Table
+CREATE TABLE Staff (
+    StaffID INT PRIMARY KEY,
+    StaffName VARCHAR(50)
+);
+
+-- Loan Table
+CREATE TABLE Loan (
+    LoanID INT PRIMARY KEY,
+    ISBN INT,
+    MemberID INT,
+    StaffID INT,
+    IssueDate DATE,
+    DueDate DATE,
+    ReturnDate DATE,
+    FOREIGN KEY (ISBN) REFERENCES Book(ISBN),
+    FOREIGN KEY (MemberID) REFERENCES Member(MemberID),
+    FOREIGN KEY (StaffID) REFERENCES Staff(StaffID)
+);
+
+-- Reservation Table
+CREATE TABLE Reservation (
+    ReservationID INT PRIMARY KEY,
+    MemberID INT,
+    ISBN INT,
+    ReservationDate DATE,
+    FOREIGN KEY (MemberID) REFERENCES Member(MemberID),
+    FOREIGN KEY (ISBN) REFERENCES Book(ISBN)
+);
+
+-- Fine Table
+CREATE TABLE Fine (
+    FineID INT PRIMARY KEY,
+    LoanID INT,
+    Amount DECIMAL(10,2),
+    FOREIGN KEY (LoanID) REFERENCES Loan(LoanID)
+);
+
+-- Insert Data
+INSERT INTO Book VALUES
+(101, 'Database', 'ABC', 2, 500),
+(102, 'Computer', 'XYZ', 1, 600);
+
+INSERT INTO Author VALUES
+(1, 'Ram', 101),
+(2, 'Hari', 102);
+
+INSERT INTO Member VALUES
+(1, 'Sita', 'Kathmandu', '9800000000');
+
+INSERT INTO Staff VALUES
+(1, 'Gita');
+
+INSERT INTO Loan VALUES
+(1, 101, 1, 1, '2026-12-01',
+ '2026-12-10', '2026-12-12');
+
+INSERT INTO Reservation VALUES
+(1, 1, 102, '2026-12-05');
+
+INSERT INTO Fine VALUES
+(1, 1, 100);
+
+-- Display Records
+SELECT * FROM Book;
+SELECT * FROM Author;
+SELECT * FROM Member;
+SELECT * FROM Staff;
+SELECT * FROM Loan;
+SELECT * FROM Reservation;
+SELECT * FROM Fine;
