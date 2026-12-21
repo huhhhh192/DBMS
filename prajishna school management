@@ -1,0 +1,100 @@
+DROP DATABASE IF EXISTS prajishna_school_management_db;
+CREATE DATABASE prajishna_school_management_db;
+USE prajishna_school_management_db;
+
+CREATE TABLE prajishna_teacher (
+    TeacherID INT NOT NULL,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    PRIMARY KEY (TeacherID)
+);
+
+CREATE TABLE prajishna_subject (
+    SubjectID INT NOT NULL,
+    SubjectName VARCHAR(50),
+    PRIMARY KEY (SubjectID)
+);
+
+CREATE TABLE prajishna_result (
+    ResultID INT NOT NULL,
+    ExamName VARCHAR(50),
+    Marks INT,
+    SubjectID INT,
+    StudentID INT,
+    PRIMARY KEY (ResultID)
+);
+
+CREATE TABLE prajishna_class (
+    ClassID INT NOT NULL,
+    ClassName VARCHAR(30),
+    ClassTeacherID INT,
+    PRIMARY KEY (ClassID),
+    UNIQUE (ClassTeacherID)
+);
+
+CREATE TABLE prajishna_section (
+    SectionID INT NOT NULL,
+    SectionName VARCHAR(10),
+    ClassID INT,
+    PRIMARY KEY (SectionID)
+);
+
+CREATE TABLE prajishna_student (
+    StudentID INT NOT NULL,
+    Name VARCHAR(100),
+    BirthDate DATE,
+    Phone VARCHAR(20),
+    SectionID INT,
+    GuardianID INT,
+    RouteID INT,
+    PRIMARY KEY (StudentID)
+);
+
+CREATE TABLE prajishna_guardian (
+    GuardianID INT NOT NULL,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    Relation VARCHAR(30),
+    PRIMARY KEY (GuardianID)
+);
+
+CREATE TABLE prajishna_fee (
+    FeeID INT NOT NULL,
+    Amount DECIMAL(10,2),
+    PaidDate DATE,
+    StudentID INT,
+    PRIMARY KEY (FeeID)
+);
+
+CREATE TABLE prajishna_attendance (
+    AttendanceID INT NOT NULL,
+    AttendanceDate DATE,
+    Status VARCHAR(10),
+    StudentID INT,
+    PRIMARY KEY (AttendanceID)
+);
+
+CREATE TABLE prajishna_busroute (
+    RouteID INT NOT NULL,
+    RouteName VARCHAR(50),
+    Stops VARCHAR(200),
+    DriverID INT,
+    PRIMARY KEY (RouteID),
+    UNIQUE (DriverID)
+);
+
+CREATE TABLE prajishna_driver (
+    DriverID INT NOT NULL,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    LicenseNo VARCHAR(20),
+    PRIMARY KEY (DriverID)
+);
+
+CREATE TABLE prajishna_teacher_subject (
+    TeacherID INT NOT NULL,
+    SubjectID INT NOT NULL,
+    PRIMARY KEY (TeacherID, SubjectID)
+);
+
+-
