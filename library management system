@@ -1,99 +1,68 @@
-CREATE DATABASE Library;
-USE Library;
+DROP DATABASE IF EXISTS prajishna_library_management_db;
+CREATE DATABASE prajishna_library_management_db;
+USE prajishna_library_management_db;
 
--- Book Table
-CREATE TABLE Book (
-    ISBN INT PRIMARY KEY,
-    Title VARCHAR(50),
-    Publisher VARCHAR(50),
-    Edition INT,
-    Price DECIMAL(10,2)
+CREATE TABLE prajishna_author (
+    AuthorID INT NOT NULL,
+    Name VARCHAR(100),
+    PRIMARY KEY (AuthorID)
 );
 
--- Author Table
-CREATE TABLE Author (
-    AuthorID INT PRIMARY KEY,
-    AuthorName VARCHAR(50),
-    ISBN INT,
-    FOREIGN KEY (ISBN) REFERENCES Book(ISBN)
+CREATE TABLE prajishna_book (
+    ISBN VARCHAR(20) NOT NULL,
+    Title VARCHAR(200),
+    Publisher VARCHAR(100),
+    Edition VARCHAR(50),
+    Price DECIMAL(10,2),
+    PRIMARY KEY (ISBN)
 );
 
--- Member Table
-CREATE TABLE Member (
-    MemberID INT PRIMARY KEY,
-    Name VARCHAR(50),
-    Address VARCHAR(100),
-    Phone VARCHAR(15)
-);
-
--- Staff Table
-CREATE TABLE Staff (
-    StaffID INT PRIMARY KEY,
-    StaffName VARCHAR(50)
-);
-
--- Loan Table
-CREATE TABLE Loan (
-    LoanID INT PRIMARY KEY,
-    ISBN INT,
-    MemberID INT,
-    StaffID INT,
+CREATE TABLE prajishna_loan (
+    LoanID INT NOT NULL,
     IssueDate DATE,
     DueDate DATE,
     ReturnDate DATE,
-    FOREIGN KEY (ISBN) REFERENCES Book(ISBN),
-    FOREIGN KEY (MemberID) REFERENCES Member(MemberID),
-    FOREIGN KEY (StaffID) REFERENCES Staff(StaffID)
-);
-
--- Reservation Table
-CREATE TABLE Reservation (
-    ReservationID INT PRIMARY KEY,
     MemberID INT,
-    ISBN INT,
-    ReservationDate DATE,
-    FOREIGN KEY (MemberID) REFERENCES Member(MemberID),
-    FOREIGN KEY (ISBN) REFERENCES Book(ISBN)
+    ISBN VARCHAR(20),
+    IssuedByStaffID INT,
+    ReceivedStaffID INT,
+    PRIMARY KEY (LoanID)
 );
 
--- Fine Table
-CREATE TABLE Fine (
-    FineID INT PRIMARY KEY,
-    LoanID INT,
+CREATE TABLE prajishna_fine (
+    FineID INT NOT NULL,
     Amount DECIMAL(10,2),
-    FOREIGN KEY (LoanID) REFERENCES Loan(LoanID)
+    PaidDate DATE,
+    LoanID INT,
+    PRIMARY KEY (FineID),
+    UNIQUE (LoanID)
 );
 
--- Insert Data
-INSERT INTO Book VALUES
-(101, 'Database', 'ABC', 2, 500),
-(102, 'Computer', 'XYZ', 1, 600);
+CREATE TABLE prajishna_reservation (
+    ReservationID INT NOT NULL,
+    ReservationDate DATE,
+    MemberID INT,
+    ISBN VARCHAR(20),
+    PRIMARY KEY (ReservationID)
+);
 
-INSERT INTO Author VALUES
-(1, 'Ram', 101),
-(2, 'Hari', 102);
+CREATE TABLE prajishna_member (
+    MemberID INT NOT NULL,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    Email VARCHAR(100),
+    PRIMARY KEY (MemberID)
+);
 
-INSERT INTO Member VALUES
-(1, 'Sita', 'Kathmandu', '9800000000');
+CREATE TABLE prajishna_staff (
+    StaffID INT NOT NULL,
+    Name VARCHAR(100),
+    Role VARCHAR(50),
+    PRIMARY KEY (StaffID)
+);
 
-INSERT INTO Staff VALUES
-(1, 'Gita');
-
-INSERT INTO Loan VALUES
-(1, 101, 1, 1, '2026-12-01',
- '2026-12-10', '2026-12-12');
-
-INSERT INTO Reservation VALUES
-(1, 1, 102, '2026-12-05');
-
-INSERT INTO Fine VALUES
-(1, 1, 100);
-
--- Display Records
-SELECT * FROM Book;
-SELECT * FROM Author;
-SELECT * FROM Member;
-SELECT * FROM Staff;
-SELECT * FROM Loan;
-SELECT * FROM Reservation;
-SELECT * FROM Fine;
+CREATE TABLE prajishna_author_book (
+    AuthorID INT NOT NULL,
+    ISBN VARCHAR(20) NOT NULL,
+    PRIMARY KEY (AuthorID, ISBN)
+);
