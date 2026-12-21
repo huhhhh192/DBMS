@@ -1,0 +1,88 @@
+DROP DATABASE IF EXISTS prajishna_banking_db;
+CREATE DATABASE prajishna_banking_db;
+USE prajishna_banking_db;
+
+CREATE TABLE prajishna_employee (
+    EmployeeID INT NOT NULL,
+    Name VARCHAR(100),
+    Role VARCHAR(50),
+    Phone VARCHAR(20),
+    BranchID INT,
+    PRIMARY KEY (EmployeeID)
+);
+
+CREATE TABLE prajishna_branch (
+    BranchID INT NOT NULL,
+    Name VARCHAR(100),
+    City VARCHAR(50),
+    PRIMARY KEY (BranchID)
+);
+
+CREATE TABLE prajishna_account (
+    AccountID INT NOT NULL,
+    AccountNo VARCHAR(20),
+    AccountType VARCHAR(20),
+    Balance DECIMAL(10,2),
+    BranchID INT,
+    PRIMARY KEY (AccountID)
+);
+
+CREATE TABLE prajishna_transaction (
+    TransactionID INT NOT NULL,
+    TransactionType VARCHAR(20),
+    Amount DECIMAL(10,2),
+    TransactionDate DATE,
+    AccountID INT,
+    PRIMARY KEY (TransactionID)
+);
+
+CREATE TABLE prajishna_loan (
+    LoanID INT NOT NULL,
+    LoanAmount DECIMAL(10,2),
+    InterestRate DECIMAL(10,2),
+    StartDate DATE,
+    CustomerID INT,
+    PRIMARY KEY (LoanID)
+);
+
+CREATE TABLE prajishna_customer (
+    CustomerID INT NOT NULL,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    Address VARCHAR(100),
+    Email VARCHAR(100),
+    PRIMARY KEY (CustomerID)
+);
+
+CREATE TABLE prajishna_card (
+    CardID INT NOT NULL,
+    CardNumber VARCHAR(20),
+    CardType VARCHAR(20),
+    ExpiryDate DATE,
+    AccountID INT,
+    PRIMARY KEY (CardID)
+);
+
+CREATE TABLE prajishna_guarantor (
+    GuarantorID INT NOT NULL,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    LoanID INT,
+    PRIMARY KEY (GuarantorID)
+);
+
+CREATE TABLE prajishna_repayment (
+    RepaymentID INT NOT NULL,
+    DueDate DATE,
+    Amount DECIMAL(10,2),
+    Status VARCHAR(20),
+    LoanID INT,
+    PRIMARY KEY (RepaymentID)
+);
+
+CREATE TABLE prajishna_customer_account (
+    CustomerID INT NOT NULL,
+    AccountID INT NOT NULL,
+    PRIMARY KEY (CustomerID, AccountID)
+);
+
