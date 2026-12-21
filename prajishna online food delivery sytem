@@ -1,0 +1,89 @@
+DROP DATABASE IF EXISTS prajishna_online_food_delivery_db;
+CREATE DATABASE prajishna_online_food_delivery_db;
+USE prajishna_online_food_delivery_db;
+
+CREATE TABLE prajishna_coupon (
+    CouponID INT NOT NULL,
+    Code VARCHAR(20),
+    DiscountPercent INT,
+    PRIMARY KEY (CouponID)
+);
+
+CREATE TABLE prajishna_rider (
+    RiderID INT NOT NULL,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    Vehicle VARCHAR(30),
+    PRIMARY KEY (RiderID)
+);
+
+CREATE TABLE prajishna_restaurant (
+    RestaurantID INT NOT NULL,
+    Name VARCHAR(100),
+    Address VARCHAR(100),
+    Phone VARCHAR(20),
+    PRIMARY KEY (RestaurantID)
+);
+
+CREATE TABLE prajishna_menuitem (
+    ItemID INT NOT NULL,
+    ItemName VARCHAR(100),
+    Price DECIMAL(10,2),
+    RestaurantID INT,
+    PRIMARY KEY (ItemID)
+);
+
+CREATE TABLE prajishna_address (
+    AddressID INT NOT NULL,
+    Street VARCHAR(100),
+    City VARCHAR(50),
+    CustomerID INT,
+    PRIMARY KEY (AddressID)
+);
+
+CREATE TABLE prajishna_customer (
+    CustomerID INT NOT NULL,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    Email VARCHAR(100),
+    PRIMARY KEY (CustomerID)
+);
+
+CREATE TABLE prajishna_order (
+    OrderID INT NOT NULL,
+    OrderDate DATE,
+    TotalAmount DECIMAL(10,2),
+    Status VARCHAR(20),
+    CustomerID INT,
+    RestaurantID INT,
+    RiderID INT,
+    CouponID INT,
+    PRIMARY KEY (OrderID)
+);
+
+CREATE TABLE prajishna_orderitem (
+    OrderItemID INT NOT NULL,
+    Quantity INT,
+    OrderID INT,
+    ItemID INT,
+    PRIMARY KEY (OrderItemID)
+);
+
+CREATE TABLE prajishna_payment (
+    PaymentID INT NOT NULL,
+    Amount DECIMAL(10,2),
+    Method VARCHAR(30),
+    OrderID INT,
+    PRIMARY KEY (PaymentID),
+    UNIQUE (OrderID)
+);
+
+CREATE TABLE prajishna_rating (
+    RatingID INT NOT NULL,
+    Score INT,
+    Comment VARCHAR(200),
+    OrderID INT,
+    PRIMARY KEY (RatingID),
+    UNIQUE (OrderID)
+);
+
