@@ -1,0 +1,91 @@
+DROP DATABASE IF EXISTS prajishna_hotel_booking_db;
+CREATE DATABASE prajishna_hotel_booking_db;
+USE prajishna_hotel_booking_db;
+
+CREATE TABLE prajishna_roomtype (
+    RoomTypeID INT NOT NULL,
+    TypeName VARCHAR(50),
+    Price DECIMAL(10,2),
+    Capacity INT,
+    PRIMARY KEY (RoomTypeID)
+);
+
+CREATE TABLE prajishna_room (
+    RoomID INT NOT NULL,
+    RoomNo VARCHAR(10),
+    Status VARCHAR(20),
+    RoomTypeID INT,
+    BranchID INT,
+    PRIMARY KEY (RoomID)
+);
+
+CREATE TABLE prajishna_branch (
+    BranchID INT NOT NULL,
+    Name VARCHAR(100),
+    City VARCHAR(50),
+    Phone VARCHAR(20),
+    PRIMARY KEY (BranchID)
+);
+
+CREATE TABLE prajishna_employee (
+    EmployeeID INT NOT NULL,
+    Name VARCHAR(100),
+    Role VARCHAR(50),
+    Phone VARCHAR(20),
+    BranchID INT,
+    PRIMARY KEY (EmployeeID)
+);
+
+CREATE TABLE prajishna_guest (
+    GuestID INT NOT NULL,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    Email VARCHAR(100),
+    PRIMARY KEY (GuestID)
+);
+
+CREATE TABLE prajishna_reservation (
+    ReservationID INT NOT NULL,
+    CheckIn DATE,
+    CheckOut DATE,
+    GuestID INT,
+    PRIMARY KEY (ReservationID)
+);
+
+CREATE TABLE prajishna_service (
+    ServiceID INT NOT NULL,
+    ServiceName VARCHAR(50),
+    Price DECIMAL(10,2),
+    PRIMARY KEY (ServiceID)
+);
+
+CREATE TABLE prajishna_invoice (
+    InvoiceID INT NOT NULL,
+    InvoiceDate DATE,
+    TotalAmount DECIMAL(10,2),
+    ReservationID INT,
+    PRIMARY KEY (InvoiceID),
+    UNIQUE (ReservationID)
+);
+
+CREATE TABLE prajishna_payment (
+    PaymentID INT NOT NULL,
+    Amount DECIMAL(10,2),
+    Method VARCHAR(30),
+    PaymentDate DATE,
+    InvoiceID INT,
+    PRIMARY KEY (PaymentID)
+);
+
+CREATE TABLE prajishna_reservation_room (
+    ReservationID INT NOT NULL,
+    RoomID INT NOT NULL,
+    PRIMARY KEY (ReservationID, RoomID)
+);
+
+CREATE TABLE prajishna_reservation_service (
+    ReservationID INT NOT NULL,
+    ServiceID INT NOT NULL,
+    PRIMARY KEY (ReservationID, ServiceID)
+);
+
