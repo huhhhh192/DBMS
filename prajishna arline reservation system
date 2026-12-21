@@ -1,0 +1,88 @@
+DROP DATABASE IF EXISTS prajishna_airline_reservation_db;
+CREATE DATABASE prajishna_airline_reservation_db;
+USE prajishna_airline_reservation_db;
+
+CREATE TABLE prajishna_airport (
+    AirportID INT NOT NULL,
+    Name VARCHAR(100),
+    City VARCHAR(50),
+    Country VARCHAR(50),
+    PRIMARY KEY (AirportID)
+);
+
+CREATE TABLE prajishna_route (
+    RouteID INT NOT NULL,
+    Distance INT,
+    OriginAirportID INT,
+    DestinationAirportID INT,
+    PRIMARY KEY (RouteID)
+);
+
+CREATE TABLE prajishna_flight (
+    FlightID INT NOT NULL,
+    FlightNumber VARCHAR(10),
+    DepartureTime DATETIME,
+    ArrivalTime DATETIME,
+    RouteID INT,
+    AircraftID INT,
+    PRIMARY KEY (FlightID)
+);
+
+CREATE TABLE prajishna_aircraft (
+    AircraftID INT NOT NULL,
+    Model VARCHAR(50),
+    Capacity INT,
+    PRIMARY KEY (AircraftID)
+);
+
+CREATE TABLE prajishna_passenger (
+    PassengerID INT NOT NULL,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    Email VARCHAR(100),
+    PassportNo VARCHAR(20),
+    PRIMARY KEY (PassengerID)
+);
+
+CREATE TABLE prajishna_ticket (
+    TicketID INT NOT NULL,
+    SeatNo VARCHAR(5),
+    TravelClass VARCHAR(20),
+    BookingDate DATE,
+    PassengerID INT,
+    FlightID INT,
+    PRIMARY KEY (TicketID)
+);
+
+CREATE TABLE prajishna_crew (
+    CrewID INT NOT NULL,
+    Name VARCHAR(100),
+    Role VARCHAR(50),
+    Phone VARCHAR(20),
+    PRIMARY KEY (CrewID)
+);
+
+CREATE TABLE prajishna_payment (
+    PaymentID INT NOT NULL,
+    Amount DECIMAL(10,2),
+    Method VARCHAR(30),
+    PaymentDate DATE,
+    TicketID INT,
+    PRIMARY KEY (PaymentID),
+    UNIQUE (TicketID)
+);
+
+CREATE TABLE prajishna_baggage (
+    BaggageID INT NOT NULL,
+    Weight DECIMAL(10,2),
+    BaggageType VARCHAR(30),
+    TicketID INT,
+    PRIMARY KEY (BaggageID)
+);
+
+CREATE TABLE prajishna_crew_flight (
+    CrewID INT NOT NULL,
+    FlightID INT NOT NULL,
+    PRIMARY KEY (CrewID, FlightID)
+);
+
