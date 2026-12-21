@@ -1,0 +1,102 @@
+DROP DATABASE IF EXISTS prajishna_movie_ticket_booking_db;
+CREATE DATABASE prajishna_movie_ticket_booking_db;
+USE prajishna_movie_ticket_booking_db;
+
+CREATE TABLE prajishna_theatre (
+    TheatreID INT NOT NULL,
+    Name VARCHAR(100),
+    City VARCHAR(50),
+    Phone VARCHAR(20),
+    PRIMARY KEY (TheatreID)
+);
+
+CREATE TABLE prajishna_screen (
+    ScreenID INT NOT NULL,
+    ScreenNo INT,
+    Capacity INT,
+    TheatreID INT,
+    PRIMARY KEY (ScreenID)
+);
+
+CREATE TABLE prajishna_show (
+    ShowID INT NOT NULL,
+    ShowDate DATE,
+    ShowTime TIME,
+    TicketPrice DECIMAL(10,2),
+    ScreenID INT,
+    MovieID INT,
+    PRIMARY KEY (ShowID)
+);
+
+CREATE TABLE prajishna_movie (
+    MovieID INT NOT NULL,
+    Title VARCHAR(100),
+    Genre VARCHAR(30),
+    MovieLanguage VARCHAR(30),
+    Duration INT,
+    CastMembers VARCHAR(200),
+    PRIMARY KEY (MovieID)
+);
+
+CREATE TABLE prajishna_seat (
+    SeatID INT NOT NULL,
+    SeatNo VARCHAR(10),
+    SeatType VARCHAR(20),
+    ScreenID INT,
+    PRIMARY KEY (SeatID)
+);
+
+CREATE TABLE prajishna_booking (
+    BookingID INT NOT NULL,
+    BookingDate DATE,
+    TotalAmount DECIMAL(10,2),
+    ShowID INT,
+    CustomerID INT,
+    OfferID INT,
+    PRIMARY KEY (BookingID)
+);
+
+CREATE TABLE prajishna_customer (
+    CustomerID INT NOT NULL,
+    Name VARCHAR(100),
+    Phone VARCHAR(20),
+    Email VARCHAR(100),
+    PRIMARY KEY (CustomerID)
+);
+
+CREATE TABLE prajishna_payment (
+    PaymentID INT NOT NULL,
+    Amount DECIMAL(10,2),
+    PayMode VARCHAR(20),
+    PaymentDate DATE,
+    BookingID INT,
+    PRIMARY KEY (PaymentID),
+    UNIQUE (BookingID)
+);
+
+CREATE TABLE prajishna_offer (
+    OfferID INT NOT NULL,
+    OfferName VARCHAR(50),
+    DiscountPercent INT,
+    PRIMARY KEY (OfferID)
+);
+
+CREATE TABLE prajishna_combo (
+    ComboID INT NOT NULL,
+    ComboName VARCHAR(50),
+    Price DECIMAL(10,2),
+    PRIMARY KEY (ComboID)
+);
+
+CREATE TABLE prajishna_booking_seat (
+    BookingID INT NOT NULL,
+    SeatID INT NOT NULL,
+    PRIMARY KEY (BookingID, SeatID)
+);
+
+CREATE TABLE prajishna_booking_combo (
+    BookingID INT NOT NULL,
+    ComboID INT NOT NULL,
+    PRIMARY KEY (BookingID, ComboID)
+);
+
